@@ -116,7 +116,7 @@ class KNearestNeighbors(ClassifierMixin, BaseEstimator):
         # Index and labels des nearest neighbors
         nn = self.n_neighbors
         k_neighbors_index = np.argsort(distances, axis=1)[:, :nn]
-        k_neighbors_labels = self.y_[k_neighbors_index] 
+        k_neighbors_labels = self.y_[k_neighbors_index]
 
         y_pred = []
 
@@ -165,7 +165,7 @@ class MonthlySplit(BaseCrossValidator):
 
     def __init__(self, time_col='index'):  # noqa: D107
         self.time_col = time_col
-    
+
     def _get_dates(self, X):
         """Help to extract and validate the date column."""
         """Extract the date column from X and validate it."""
@@ -245,5 +245,4 @@ class MonthlySplit(BaseCrossValidator):
 
             idx_train = np.flatnonzero(periods == train_period)
             idx_test = np.flatnonzero(periods == test_period)
-
             yield (idx_train, idx_test)
